@@ -1,0 +1,6 @@
+[2025-11-03T01:12:25] Experiment started | Operator: Larik Lu
+[2025-11-03T01:12:25] Date folder: experiments\2025-11-03
+[2025-11-03T01:12:25] Run number: 07
+[2025-11-03T01:12:25] Laser address: TCPIP0::100.65.18.89::inst0::INSTR
+[2025-11-03T01:12:25] Spectrum Analyzer address: GPIB1::18::INSTR
+[2025-11-03T01:12:25] SA parameters: Center=20MHz, Span=50kHz, RBW=10Hz, VBW=10Hz, Ref=-70dBm

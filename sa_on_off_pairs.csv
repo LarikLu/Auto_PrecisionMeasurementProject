@@ -1,0 +1,3 @@
+pair_index,timestamp_on,on_marker_dbm,on_subtracted_db,timestamp_off,off_marker_dbm,off_subtracted_db
+1,2025-11-03T00:34:49,-135.796000,-0.172649,2025-11-03T00:35:05,-136.226000,-0.406386
+2,2025-11-03T00:35:22,-136.626000,-0.895965,2025-11-03T00:35:38,-135.376000,0.281742

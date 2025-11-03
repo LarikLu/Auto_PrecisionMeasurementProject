@@ -1,0 +1,21 @@
+[2025-11-03T01:06:03] Experiment started | Operator: Larik Lu
+[2025-11-03T01:06:03] Date folder: experiments\2025-11-03
+[2025-11-03T01:06:03] Run number: 06
+[2025-11-03T01:06:03] Laser address: TCPIP0::100.65.18.89::inst0::INSTR
+[2025-11-03T01:06:03] Spectrum Analyzer address: GPIB1::18::INSTR
+[2025-11-03T01:06:03] SA parameters: Center=20MHz, Span=50kHz, RBW=10Hz, VBW=10Hz, Ref=-70dBm
+[2025-11-03T01:06:03] Laser settings: Low=0.001000 W, High=0.016000 W
+[2025-11-03T01:06:03] Wait after power change: 4.0s, Total switches: 4
+[2025-11-03T01:06:03] Results CSV: experiments\2025-11-03\run_06\sa_on_off_pairs_run_06.csv
+[2025-11-03T01:06:03] ------------------------------------------------------------
+[2025-11-03T01:06:04] Connected to instruments successfully.
+[2025-11-03T01:06:22] [001] ON  | marker=-134.436 dBm, delta=1.307 dB
+[2025-11-03T01:06:39] [001] OFF | marker=-135.666 dBm, delta=0.120 dB
+[2025-11-03T01:06:55] [002] ON  | marker=-132.096 dBm, delta=3.534 dB
+[2025-11-03T01:07:11] [002] OFF | marker=-136.476 dBm, delta=-0.764 dB
+[2025-11-03T01:07:12] Saved plots: experiments\2025-11-03\run_06\traces_raw_run.png, experiments\2025-11-03\run_06\traces_subtracted_run.png
+[2025-11-03T01:07:12] Saved averages_curves.csv
+[2025-11-03T01:07:12] Experiment completed successfully, 2 ON/OFF pairs collected.
+[2025-11-03T01:07:12] Connections closed. Experiment end time: 2025-11-03T01:07:12
+[2025-11-03T01:07:12] ============================================================
+

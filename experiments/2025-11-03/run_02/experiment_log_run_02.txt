@@ -1,0 +1,14 @@
+[2025-11-03T00:43:16] Experiment started | Operator: Larik Lu
+[2025-11-03T00:43:16] Date folder: experiments\2025-11-03
+[2025-11-03T00:43:16] Run number: 02
+[2025-11-03T00:43:16] Laser address: TCPIP0::100.65.18.89::inst0::INSTR
+[2025-11-03T00:43:16] Spectrum Analyzer address: GPIB1::18::INSTR
+[2025-11-03T00:43:16] SA parameters: Center=20MHz, Span=50kHz, RBW=10Hz, VBW=10Hz, Ref=-70dBm
+[2025-11-03T00:43:16] Laser settings: Low=0.0 W, High=0.0 W
+[2025-11-03T00:43:16] Wait after power change: 4.0s, Total switches: 4
+[2025-11-03T00:43:16] Results CSV: experiments\2025-11-03\run_02\sa_on_off_pairs_run_02.csv
+[2025-11-03T00:43:16] ------------------------------------------------------------
+[2025-11-03T00:43:16] Connected to instruments successfully.
+[2025-11-03T00:43:34] Connections closed. Experiment end time: 2025-11-03T00:43:34
+[2025-11-03T00:43:34] ============================================================
+
