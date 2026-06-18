@@ -10,14 +10,15 @@ import numpy as np
 
 # -------------------- CONFIGURATION --------------------
 LASER_ADDR = "TCPIP0::100.65.18.89::inst0::INSTR"
-SA_ADDR    = "GPIB1::18::INSTR"
+SA_ADDR    = "GPIB0::18::INSTR"
 
 LASER_LOW_W  = 1e-3        # 1 mW (OFF)
 LASER_HIGH_W = 16e-3       # 16 mW (ON)
+LASER_WAVELENGTH = 1550    # nm
 WAIT_AFTER_POWER = 4.0     # seconds after power change
-TOTAL_SWITCHES = 4       # total ON/OFF toggles = 50 ON/OFF pairs
+TOTAL_SWITCHES = 100       # total ON/OFF toggles = 50 ON/OFF pairs
 
-SA_CENTER  = "20MHz"
+SA_CENTER  = "1002.2MHz"
 SA_SPAN    = "50kHz"
 SA_RBW     = "10Hz"
 SA_VBW     = "10Hz"
@@ -61,12 +62,13 @@ def setup_spectrum_analyzer(sa):
         sa.timeout = 10000
 
 def single_sweep(sa):
-    """Run one sweep and return (marker_amp_dbm, subtracted_db), excluding the marker point from background averaging."""
+    """Run one sweep and return (marker_amp_mw, subtracted_mw), excluding the marker point from background averaging."""
     sa.write("INIT:IMM")
     sa.query("*OPC?")  # wait until sweep completes
 
     # read marker amplitude
     marker_amp_dbm = float(sa.query(":CALC:MARK1:Y?"))
+    marker_amp_mw = 10 ** (marker_amp_dbm / 10)
     marker_x_hz = float(sa.query(":CALC:MARK1:X?"))  # marker frequency position (for finding closest point)
 
     # get trace
@@ -88,10 +90,9 @@ def single_sweep(sa):
     # average in linear scale
     trace_mw = 10 ** (trace_dbm_wo_marker / 10.0)
     avg_mw = np.mean(trace_mw)
-    avg_dbm = 10 * np.log10(avg_mw)
 
-    subtracted_db = marker_amp_dbm - avg_dbm
-    return marker_amp_dbm, subtracted_db
+    subtracted_mw = marker_amp_mw - avg_mw
+    return marker_amp_mw, subtracted_mw
 
 def ensure_csv_header(path):
     """Create CSV header if not exists."""
@@ -101,8 +102,8 @@ def ensure_csv_header(path):
         if new_file:
             writer.writerow([
                 "pair_index",
-                "timestamp_on",  "on_marker_dbm",  "on_subtracted_db",
-                "timestamp_off", "off_marker_dbm", "off_subtracted_db"
+                "timestamp_on",  "on_marker_mw",  "on_subtracted_mw",
+                "timestamp_off", "off_marker_mw", "off_subtracted_mw"
             ])
 
 def get_next_run_number(base_dir):
@@ -134,7 +135,10 @@ def main():
     LOG_PATH = os.path.join(run_dir, f"experiment_log_run_{run_number:02d}.txt")
 
     rm = pyvisa.ResourceManager()
-    laser = sa = None
+    laser = rm.open_resource(LASER_ADDR)
+    sa = rm.open_resource(SA_ADDR)
+
+    laser.write(f":SOUR0:WAV {LASER_WAVELENGTH}NM")
 
     with open(LOG_PATH, "a", encoding="utf-8", errors="replace") as logf:
         log_write(logf, f"Experiment started | Operator: Larik Lu")
@@ -161,20 +165,20 @@ def main():
                 # -------- ON measurement --------
                 laser.write(f":SOUR0:POW:LEV {LASER_HIGH_W}")
                 time.sleep(WAIT_AFTER_POWER)
-                on_marker_dbm, on_sub_db = single_sweep(sa)
+                on_marker_mw, on_sub_mw = single_sweep(sa)
 
                 # -------- OFF measurement --------
                 laser.write(f":SOUR0:POW:LEV {LASER_LOW_W}")
                 time.sleep(WAIT_AFTER_POWER)
-                off_marker_dbm, off_sub_db = single_sweep(sa)
+                off_marker_mw, off_sub_mw = single_sweep(sa)
 
                 # -------- Save to CSV --------
                 with open(CSV_PATH, "a", newline="") as f:
                     writer = csv.writer(f)
                     writer.writerow([
                         pair_idx,
-                        now_iso(), on_marker_dbm, on_sub_db,
-                        now_iso(), off_marker_dbm, off_sub_db
+                        now_iso(), on_marker_mw, on_sub_mw,
+                        now_iso(), off_marker_mw, off_sub_mw
                     ])
 
             log_write(logf, f"Experiment completed successfully, {pairs} ON/OFF pairs collected.")
